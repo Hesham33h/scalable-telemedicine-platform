@@ -1,0 +1,17 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: telemedicine-migrator
+  namespace: telemedicine
+spec:
+  backoffLimit: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: migrator
+          image: telemedicine-migrator:local
+          imagePullPolicy: Never
+          envFrom:
+            - secretRef:
+                name: telemedicine-secrets

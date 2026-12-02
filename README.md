@@ -450,3 +450,8 @@ Important areas include:
 1. Register as a doctor.
 2. Log in to the doctor dashboard.
 3. Manage availability
+## Kubernetes Deployment
+
+The application is deployed using Kubernetes with Nginx Ingress for external HTTP routing.
+
+For detailed deployment configuration, Kubernetes resources, scaling, health checks, and verification, see [Kubernetes Documentation](k8s/README.md).

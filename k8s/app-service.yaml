@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: telemedicine-app
+  namespace: telemedicine
+spec:
+  selector:
+    app: telemedicine-app
+  ports:
+    - name: http
+      port: 3000
+      targetPort: 3000
+  type: ClusterIP
