@@ -68,7 +68,7 @@ pipeline {
             steps {
                 withCredentials([
                     string(credentialsId: 'telemedicine-postgres-password', variable: 'POSTGRES_PASSWORD'),
-                    string(credentialsId: 'telemedicine-jwt-secret', variable: 'JWT_SECRET')
+string(credentialsId: 'telemedicine-jwt-secret', variable: 'JWT_SECRET')
                 ]) {
                     sh '''
                         set -e
