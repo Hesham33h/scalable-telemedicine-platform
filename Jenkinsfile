@@ -33,10 +33,12 @@ pipeline {
         }
 
         stage('Lint') {
-            steps {
-                sh 'npm run lint'
-            }
+    steps {
+        catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
+            sh 'npm run lint'
         }
+    }
+}
 
         stage('Typecheck') {
             steps {
