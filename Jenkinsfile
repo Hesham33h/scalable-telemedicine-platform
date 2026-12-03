@@ -77,7 +77,7 @@ string(credentialsId: 'telemedicine-jwt-secret', variable: 'JWT_SECRET')
                         printf 'POSTGRES_USER=postgres\\nPOSTGRES_PASSWORD=%s\\nPOSTGRES_DB=telemedicine\\nJWT_SECRET=%s\\n' "$POSTGRES_PASSWORD" "$JWT_SECRET" > .env
 
                         docker compose up -d
-                        curl --fail --retry 6 --retry-delay 5 --retry-all-errors http://localhost:3000/api/health
+                        curl --fail --retry 6 --retry-delay 5 --retry-all-errors http://host.docker.internal:3000/api/health
                     '''
                 }
             }
